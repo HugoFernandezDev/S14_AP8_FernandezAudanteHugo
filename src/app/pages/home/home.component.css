@@ -1,0 +1,382 @@
+/* Hero Section - Space-Time Transit */
+.hero-section {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text-primary);
+  padding: 120px 0 160px 0;
+  text-align: left;
+}
+
+.hero-vertical-tag {
+  position: absolute;
+  left: 40px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: left top;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.hero-container {
+  z-index: 10;
+  width: 100%;
+}
+
+.hero-badge {
+  display: inline-flex;
+  background: rgba(255, 94, 54, 0.08);
+  border: 1px dashed var(--primary);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  margin-bottom: 28px;
+  letter-spacing: 2px;
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.hero-content h1 {
+  font-family: var(--font-heading);
+  font-size: 4.5rem;
+  line-height: 1.05;
+  margin-bottom: 28px;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+}
+
+.hero-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 650px;
+  margin-bottom: 48px;
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 20px;
+}
+
+.hero-instrumentation {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.instrument-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 auto;
+  max-width: var(--max-width);
+  padding: 16px 24px;
+  border-top: 1px dashed var(--border-glass-light);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--secondary);
+}
+
+.pulse-line {
+  width: 8px;
+  height: 8px;
+  background-color: var(--secondary);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--secondary);
+  animation: pulse-readout 2s infinite alternate;
+}
+
+@keyframes pulse-readout {
+  from { opacity: 0.3; }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
+/* Stats Section - Brutalist Panel */
+.stats-section {
+  position: relative;
+  z-index: 20;
+  margin-top: -60px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 40px;
+  text-align: left;
+  border-color: var(--border-glass-light);
+  background: var(--bg-secondary);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px dashed var(--border-glass-light);
+  padding: 0 20px;
+}
+
+.stat-card:last-child {
+  border-right: none;
+}
+
+.stat-num {
+  font-family: var(--font-brutal);
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 8px;
+  letter-spacing: -2px;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Operation Metrics features */
+.feature-card {
+  padding: 40px;
+  position: relative;
+}
+
+.feature-index {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.feature-card h3 {
+  font-family: var(--font-brutal);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.copper-glow:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.copper-glow:hover .feature-index {
+  color: var(--primary);
+}
+
+.green-glow:hover {
+  border-color: var(--secondary);
+  box-shadow: var(--shadow-glow-green);
+}
+
+.green-glow:hover .feature-index {
+  color: var(--secondary);
+}
+
+.magenta-glow:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-glow-magenta);
+}
+
+.magenta-glow:hover .feature-index {
+  color: var(--accent);
+}
+
+/* Testimonials - Log Archives */
+.testimonial-carousel-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 48px;
+  position: relative;
+}
+
+.testimonial-slide {
+  text-align: left;
+  animation: slideFadeIn 0.3s ease;
+}
+
+@keyframes slideFadeIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.slide-metadata {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--border-glass-light);
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.testimonial-text {
+  font-family: var(--font-main);
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.testimonial-footer-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed var(--border-glass-light);
+  padding-top: 20px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.avatar-emoji {
+  font-size: 1.8rem;
+  filter: drop-shadow(0 0 6px var(--primary-glow));
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 40px;
+  border-top: 1px solid var(--border-glass);
+  padding-top: 24px;
+}
+
+.control-btn {
+  background: transparent;
+  border: 1px solid var(--border-glass-light);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.control-btn:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 12px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--bg-tertiary);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.dot.active {
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+  transform: scale(1.2);
+}
+
+/* CTA Section */
+.cta-container {
+  padding: 80px 48px;
+  text-align: left;
+  background-image: linear-gradient(135deg, rgba(3, 5, 8, 0.98), rgba(255, 94, 54, 0.05)), url('/images/hero_travel.png');
+  background-size: cover;
+  background-position: center;
+  border: 1px dashed var(--border-glass-light);
+}
+
+.cta-content {
+  max-width: 700px;
+}
+
+.cta-content h2 {
+  font-size: 3rem;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.cta-content p {
+  font-size: 0.95rem;
+  margin-bottom: 40px;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive configurations */
+@media (max-width: 1024px) {
+  .hero-content h1 {
+    font-size: 3.5rem;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+  .stat-card {
+    border-right: none;
+    border-bottom: 1px dashed var(--border-glass-light);
+    padding-bottom: 20px;
+  }
+  .stat-card:nth-child(even) {
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding-top: 100px;
+  }
+  
+  .hero-vertical-tag {
+    display: none;
+  }
+  
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px;
+  }
+  
+  .stat-card {
+    padding: 0 10px 10px 10px !important;
+  }
+  
+  .testimonial-carousel-container {
+    padding: 24px;
+  }
+  
+  .testimonial-text {
+    font-size: 1.1rem;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .hero-actions a {
+    width: 100%;
+  }
+}

@@ -1,0 +1,135 @@
+<!-- Asymmetric Hero Section -->
+<section class="hero-section" style="background-image: linear-gradient(rgba(3, 5, 8, 0.65), rgba(3, 5, 8, 0.98)), url('/images/hero_travel.png');">
+  <div class="hero-vertical-tag">TRANSIT.PROTOCOL.092</div>
+  
+  <div class="container hero-container">
+    <div class="hero-content">
+      <span class="hero-badge font-mono">⚡ EXPEDICIÓN SIN LÍMITES</span>
+      <h1>Desconfigura El <span class="text-gradient">Turismo Tradicional</span></h1>
+      <p class="hero-subtitle font-mono">// EXPLORACIONES ATMOSFÉRICAS Y CRONOLÓGICAS A TRAVÉS DEL MAPA GLOBAL. SELECCIONA TU VÓRTICE DE DESTINO.</p>
+      
+      <div class="hero-actions">
+        <a routerLink="/destinations" class="btn btn-primary">Entrar al Atlas</a>
+        <a routerLink="/packages" class="btn btn-secondary">Registros de Viaje</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-instrumentation">
+    <div class="instrument-bar">
+      <span class="pulse-line"></span>
+      <span class="instrument-readout">SYS.STAT: ACTIVE // TEMP.EMOCIONAL: OPTIMAL // RAD.FLOW: 0.824</span>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Grid - Brutalist Dashboard -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid glass-panel">
+      <div class="stat-card">
+        <span class="stat-num text-gradient">15K+</span>
+        <span class="stat-label font-mono">// TRANSITOS.EXITOSOS</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num text-gradient">50+</span>
+        <span class="stat-label font-mono">// VÓRTICES.DIVERGENTES</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num text-gradient">99.4%</span>
+        <span class="stat-label font-mono">// INDICE.SATISFACCIÓN</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num text-gradient">24/7</span>
+        <span class="stat-label font-mono">// ENLACE.CONTINUO</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Grid - Brutalist Cards -->
+<section class="features-section section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Métricas De Operación</h2>
+      <p class="font-mono">// CÓMO DESAFIAMOS LAS CONVENCIONES DEL TURISMO CORPORATIVO.</p>
+    </div>
+    
+    <div class="grid-cols-3">
+      <div class="feature-card glass-panel copper-glow">
+        <div class="feature-index font-mono">[01]</div>
+        <h3>Curación Atmosférica</h3>
+        <p>Rutas diseñadas según niveles de metrónomo (ritmo local) y contraste de luminosidad. Experiencias verdaderamente divergentes.</p>
+      </div>
+      
+      <div class="feature-card glass-panel green-glow">
+        <div class="feature-index font-mono">[02]</div>
+        <h3>Resistencia y Soporte</h3>
+        <p>Enlace de telemetría constante 24/7. Resolvemos retrasos operativos y contingencias logísticas en tiempo real sin fricción.</p>
+      </div>
+      
+      <div class="feature-card glass-panel magenta-glow">
+        <div class="feature-index font-mono">[03]</div>
+        <h3>Tránsito Descentralizado</h3>
+        <p>Políticas de cancelación flexible sin letra pequeña. Adaptabilidad de itinerarios según variables climáticas o de interés.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials - Transit Archives -->
+<section class="testimonials-section section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Registros De Tránsito</h2>
+      <p class="font-mono">// ARCHIVOS DE EXPEDICIONARIOS AUTÉNTICOS EN NUESTROS VÓRTICES.</p>
+    </div>
+
+    <div class="testimonial-carousel-container glass-panel">
+      <div class="testimonial-slide">
+        <div class="slide-metadata font-mono">
+          <span>LOG_ID // {{ currentTestimonial() + 1 }}</span>
+          <span>ORIGIN // {{ testimonials[currentTestimonial()].location }}</span>
+          <span>USER // {{ testimonials[currentTestimonial()].author }}</span>
+        </div>
+        
+        <p class="testimonial-text">{{ testimonials[currentTestimonial()].text }}</p>
+        
+        <div class="testimonial-footer-meta font-mono">
+          <span>STATUS: VERIFIED</span>
+          <span class="avatar-emoji">{{ testimonials[currentTestimonial()].avatar }}</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="carousel-controls">
+        <button class="control-btn prev-btn" (click)="prevTestimonial()" aria-label="Anterior">&larr; PREV_LOG</button>
+        
+        <div class="carousel-dots">
+          @for (test of testimonials; track $index) {
+            <span 
+              class="dot" 
+              [class.active]="$index === currentTestimonial()"
+              (click)="setTestimonial($index)">
+            </span>
+          }
+        </div>
+        
+        <button class="control-btn next-btn" (click)="nextTestimonial()" aria-label="Siguiente">NEXT_LOG &rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section section">
+  <div class="container">
+    <div class="cta-container glass-panel">
+      <div class="cta-content">
+        <h2>¿Listo Para Tu Siguiente Tránsito?</h2>
+        <p class="font-mono">// ENTRA EN SINTONÍA CON EL ATLAS. RESERVA TU SESIÓN DE PLANIFICACIÓN CRONOLÓGICA HOY.</p>
+        <a routerLink="/contact" class="btn btn-primary">Establecer Enlace</a>
+      </div>
+    </div>
+  </div>
+</section>

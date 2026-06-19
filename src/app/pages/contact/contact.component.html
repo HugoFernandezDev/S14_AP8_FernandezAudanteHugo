@@ -1,0 +1,141 @@
+<section class="contact-hero" style="background-image: linear-gradient(rgba(8, 12, 20, 0.75), rgba(8, 12, 20, 0.95)), url('/images/hero_travel.png');">
+  <div class="container text-center">
+    <span class="hero-badge">✉️ Atención Personalizada</span>
+    <h1>Ponte en <span class="text-gradient">Contacto Con Nosotros</span></h1>
+    <p class="hero-subtitle">¿Tienes dudas o deseas planificar un viaje a la medida? Escríbenos y un experto te responderá a la brevedad.</p>
+  </div>
+</section>
+
+<section class="contact-content-section">
+  <div class="container">
+    <div class="contact-grid">
+      
+      <!-- Left: Contact Form -->
+      <div class="form-container">
+        <div class="form-card glass-panel">
+          
+          @if (submitted()) {
+            <div class="form-success-overlay">
+              <div class="success-icon-bounce">✉️</div>
+              <h2>¡Mensaje Enviado!</h2>
+              <p>Gracias por ponerte en contacto. Hemos recibido tu mensaje y uno de nuestros asesores de viajes te responderá por correo electrónico lo antes posible.</p>
+              <div class="contact-loader"></div>
+            </div>
+          } @else {
+            <h3>Escríbenos un Mensaje</h3>
+            <p class="card-subtitle">Completa el formulario y responderemos en menos de 24 horas hábiles.</p>
+            
+            <form (submit)="submitContactForm($event)" class="contact-form">
+              <div class="form-group">
+                <label for="cname">Nombre Completo *</label>
+                <input 
+                  id="cname"
+                  type="text" 
+                  required 
+                  [ngModel]="name()" 
+                  (ngModelChange)="name.set($event)"
+                  name="name"
+                  placeholder="Tu nombre completo"
+                  class="form-control">
+              </div>
+
+              <div class="form-group">
+                <label for="cemail">Correo Electrónico *</label>
+                <input 
+                  id="cemail"
+                  type="email" 
+                  required 
+                  [ngModel]="email()" 
+                  (ngModelChange)="email.set($event)"
+                  name="email"
+                  placeholder="ejemplo@correo.com"
+                  class="form-control">
+              </div>
+
+              <div class="form-group">
+                <label for="csubj">Asunto *</label>
+                <input 
+                  id="csubj"
+                  type="text" 
+                  required 
+                  [ngModel]="subject()" 
+                  (ngModelChange)="subject.set($event)"
+                  name="subject"
+                  placeholder="Ej. Cotización a la medida, Soporte, etc."
+                  class="form-control">
+              </div>
+
+              <div class="form-group">
+                <label for="cmsg">Mensaje *</label>
+                <textarea 
+                  id="cmsg"
+                  rows="5" 
+                  required 
+                  [ngModel]="message()" 
+                  (ngModelChange)="message.set($event)"
+                  name="message"
+                  placeholder="Cuéntanos sobre tus planes de viaje, fechas estimadas, número de personas, etc..."
+                  class="form-control textarea-control"></textarea>
+              </div>
+
+              <button 
+                type="submit" 
+                class="btn btn-primary btn-full" 
+                [disabled]="!name() || !email() || !subject() || !message()">
+                Enviar Mensaje
+              </button>
+            </form>
+          }
+          
+        </div>
+      </div>
+
+      <!-- Right: FAQ & Info -->
+      <div class="info-faq-container">
+        
+        <!-- Quick contact cards -->
+        <div class="info-cards-grid">
+          <div class="info-item glass-panel">
+            <span class="info-icon">📞</span>
+            <div class="info-text">
+              <h4>Llámanos</h4>
+              <p>+1 (555) 234-5678</p>
+            </div>
+          </div>
+
+          <div class="info-item glass-panel">
+            <span class="info-icon">✉️</span>
+            <div class="info-text">
+              <h4>Escríbenos</h4>
+              <p>soporte&#64;viajes.com</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="faq-accordion-container">
+          <h3>Preguntas Frecuentes</h3>
+          
+          <div class="faqs-list">
+            @for (faq of faqs; track faq.question; let idx = $index) {
+              <div class="faq-item glass-panel" [class.open]="activeFaqIndex() === idx">
+                <button class="faq-trigger" (click)="toggleFaq(idx)">
+                  <span class="faq-question">{{ faq.question }}</span>
+                  <span class="faq-indicator">{{ activeFaqIndex() === idx ? '−' : '+' }}</span>
+                </button>
+                
+                <div class="faq-answer-wrapper" [style.max-height]="activeFaqIndex() === idx ? '200px' : '0'">
+                  <div class="faq-answer">
+                    <p>{{ faq.answer }}</p>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,158 @@
+<section class="destinations-hero" style="background-image: linear-gradient(rgba(3, 5, 8, 0.7), rgba(3, 5, 8, 0.98)), url('/images/hero_travel.png');">
+  <div class="container text-center">
+    <span class="hero-badge font-mono">🌍 INTERFAZ DE NAVEGACIÓN</span>
+    <h1>Atlas De <span class="text-gradient">Vórtices Globales</span></h1>
+    <p class="hero-subtitle font-mono">// SINTONIZA LAS CONDICIONES ATMOSFÉRICAS Y TEMPORALES PARA FILTRAR TUS DESTINOS.</p>
+  </div>
+</section>
+
+<section class="destinations-list-section">
+  <div class="container">
+    
+    <!-- Brutalist Control Panel -->
+    <div class="controls-panel glass-panel">
+      
+      <!-- Text Search -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          placeholder="BUSCAR VÓRTICE O COORDENADAS..." 
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+          class="search-input">
+      </div>
+      
+      <!-- Region selection (Brutalist style) -->
+      <div class="region-filters">
+        @for (region of regions; track region) {
+          <button 
+            class="filter-btn" 
+            [class.active]="selectedRegion() === region"
+            (click)="selectedRegion.set(region)">
+            {{ region }}
+          </button>
+        }
+      </div>
+
+      <!-- Sensation Sliders (Atmospheric controls) -->
+      <div class="sensations-sliders-container">
+        
+        <!-- Metronome / Ritmo -->
+        <div class="slider-group">
+          <div class="slider-header font-mono">
+            <span>METRÓNOMO // RITMO</span>
+            <span class="slider-val text-gradient">{{ metronome() }}%</span>
+          </div>
+          <input 
+            type="range" 
+            min="0" 
+            max="100" 
+            [ngModel]="metronome()"
+            (ngModelChange)="metronome.set($event)"
+            class="brutalist-slider">
+          <div class="slider-labels font-mono">
+            <span>ZEN / LENTO</span>
+            <span>NEÓN / VELOZ</span>
+          </div>
+        </div>
+
+        <!-- Luminosity / Sol -->
+        <div class="slider-group">
+          <div class="slider-header font-mono">
+            <span>LUMINOSIDAD // SOL</span>
+            <span class="slider-val text-gradient">{{ luminosity() }}%</span>
+          </div>
+          <input 
+            type="range" 
+            min="0" 
+            max="100" 
+            [ngModel]="luminosity()"
+            (ngModelChange)="luminosity.set($event)"
+            class="brutalist-slider">
+          <div class="slider-labels font-mono">
+            <span>SOMBRÍO / MÍSTICO</span>
+            <span>RADIANTE / SOLAR</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Favorites -->
+      <div class="favorites-badge" [class.has-favs]="favoriteCount() > 0">
+        <span class="heart-icon">❤️</span>
+        <span class="fav-label font-mono">ENLACES:</span>
+        <span class="fav-count font-mono">{{ favoriteCount() }}</span>
+      </div>
+
+    </div>
+
+    <!-- Asymmetric Destinations Grid -->
+    @if (filteredDestinations().length > 0) {
+      <div class="asymmetric-grid">
+        @for (dest of filteredDestinations(); track dest.id; let idx = $index) {
+          <div class="dest-card glass-panel" [class.offset-card]="idx % 2 !== 0">
+            <div class="dest-image-container">
+              <img [src]="dest.image" [alt]="dest.title" class="dest-img">
+              <span class="dest-tag font-mono">{{ dest.region }}</span>
+              <button 
+                class="fav-btn" 
+                [class.favorited]="isFavorite(dest.id)"
+                (click)="toggleFavorite(dest.id)"
+                aria-label="Agregar a favoritos">
+                ❤️
+              </button>
+            </div>
+            
+            <div class="dest-info">
+              <div class="dest-header">
+                <h3>{{ dest.title }}</h3>
+                <span class="dest-country font-mono">LOC // {{ dest.country }}</span>
+              </div>
+              
+              <p class="dest-desc">{{ dest.description }}</p>
+              
+              <!-- Sensation Readouts -->
+              <div class="dest-sensations-readout font-mono">
+                <div class="readout-row">
+                  <span>METRÓNOMO:</span>
+                  <div class="readout-bar-wrapper">
+                    <div class="readout-bar copper-bg" [style.width.%]="dest.metronome"></div>
+                  </div>
+                  <span class="readout-val">{{ dest.metronome }}%</span>
+                </div>
+                
+                <div class="readout-row">
+                  <span>LUMINOSIDAD:</span>
+                  <div class="readout-bar-wrapper">
+                    <div class="readout-bar green-bg" [style.width.%]="dest.luminosity"></div>
+                  </div>
+                  <span class="readout-val">{{ dest.luminosity }}%</span>
+                </div>
+              </div>
+              
+              <div class="dest-footer">
+                <div class="dest-price-box">
+                  <span class="price-label font-mono">TARIFA_EST:</span>
+                  <span class="price-val font-mono">{{ dest.price }}</span>
+                </div>
+                <a routerLink="/packages" class="btn btn-primary">Sintonizar</a>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <!-- Empty state -->
+      <div class="empty-state-panel glass-panel text-center">
+        <div class="empty-icon">🗺️</div>
+        <h2>Señal Fuera de Rango</h2>
+        <p class="font-mono">// NINGÚN VÓRTICE COINCIDE CON ESTOS PARÁMETROS SENSORIALES. RESTABLECE EL RECEPTOR.</p>
+        <button class="btn btn-secondary" (click)="resetFilters()">
+          Restablecer Receptor
+        </button>
+      </div>
+    }
+    
+  </div>
+</section>

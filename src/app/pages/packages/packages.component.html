@@ -1,0 +1,264 @@
+<section class="packages-hero" style="background-image: linear-gradient(rgba(3, 5, 8, 0.75), rgba(3, 5, 8, 0.98)), url('/images/hero_travel.png');">
+  <div class="container text-center">
+    <span class="hero-badge font-mono">💼 SELECCIÓN DE TRÁNSITO</span>
+    <h1>Paquetes de <span class="text-gradient">Exploración Activa</span></h1>
+    <p class="hero-subtitle font-mono">// EVALÚA LOS PARÁMETROS OPERATIVOS Y CALCULA TUS COSTOS DE EXPEDICIÓN EN TIEMPO REAL.</p>
+  </div>
+</section>
+
+<section class="packages-section-layout">
+  <div class="container">
+    <div class="packages-grid">
+      
+      <!-- Left: Packages List -->
+      <div class="packages-list">
+        @for (pkg of packages; track pkg.id; let idx = $index) {
+          <div 
+            class="package-item glass-panel" 
+            [class.selected]="idx === selectedPackageIndex()"
+            (click)="selectPackage(idx)">
+            <div class="pkg-header-img" style="background-image: linear-gradient(rgba(0,0,0,0) 40%, rgba(3, 5, 8, 1) 100%), url('{{ pkg.image }}');">
+              <span class="pkg-duration font-mono">SYS.DUR // {{ pkg.duration }}</span>
+            </div>
+            
+            <div class="pkg-body">
+              <div class="pkg-title-price">
+                <h2>{{ pkg.title }}</h2>
+                <span class="pkg-price font-mono">EST // ${{ pkg.basePrice }}</span>
+              </div>
+              
+              <div class="pkg-includes">
+                <h4 class="font-mono">// COMPONENTES_INCLUIDOS:</h4>
+                <ul>
+                  @for (inc of pkg.includes; track inc) {
+                    <li><span class="green-text">✔</span> {{ inc }}</li>
+                  }
+                </ul>
+              </div>
+              
+              <button 
+                class="btn btn-secondary btn-full" 
+                [class.btn-primary]="idx === selectedPackageIndex()">
+                {{ idx === selectedPackageIndex() ? 'SINTONIZANDO' : 'SELECCIONAR PROTOCOLO' }}
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Right: Calculator - Analog Control Panel -->
+      <div class="calculator-container">
+        <div class="calculator-card glass-panel sticky-calculator">
+          <div class="calc-header">
+            <h3 class="font-mono">CONSOLA_DE_TARIFAS</h3>
+            <p class="font-mono">PARAMETRIZACIÓN: {{ activePackage().title }}</p>
+          </div>
+
+          <div class="calc-body">
+            
+            <!-- Number of travelers -->
+            <div class="calc-control-group">
+              <label for="travelers" class="font-mono">CANTIDAD_EXPEDICIONARIOS:</label>
+              <div class="travelers-input-wrapper">
+                <button 
+                  class="btn-calc-adjust font-mono" 
+                  (click)="numTravelers.set(numTravelers() > 1 ? numTravelers() - 1 : 1)"
+                  [disabled]="numTravelers() <= 1">
+                  -
+                </button>
+                <input 
+                  id="travelers"
+                  type="number" 
+                  min="1" 
+                  max="10" 
+                  [ngModel]="numTravelers()" 
+                  (ngModelChange)="numTravelers.set($event < 1 ? 1 : $event)"
+                  class="calc-travelers-input font-mono">
+                <button 
+                  class="btn-calc-adjust font-mono" 
+                  (click)="numTravelers.set(numTravelers() + 1)">
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Extras Checkboxes -->
+            <div class="calc-control-group">
+              <label class="font-mono">MÓDULOS_ADICIONALES:</label>
+              <div class="extras-list">
+                
+                <!-- Insurance -->
+                <label class="extra-item glass-panel" [class.checked]="addInsurance()">
+                  <div class="extra-checkbox-wrapper">
+                    <input 
+                      type="checkbox" 
+                      [ngModel]="addInsurance()"
+                      (ngModelChange)="addInsurance.set($event)">
+                    <span class="checkbox-custom"></span>
+                  </div>
+                  <div class="extra-info">
+                    <span class="extra-title">SEGURO DE TRÁNSITO COMPLETO</span>
+                    <span class="extra-desc font-mono">+$50 USD // POR PERSONA</span>
+                  </div>
+                </label>
+
+                <!-- Tours -->
+                <label class="extra-item glass-panel" [class.checked]="addTours()">
+                  <div class="extra-checkbox-wrapper">
+                    <input 
+                      type="checkbox" 
+                      [ngModel]="addTours()"
+                      (ngModelChange)="addTours.set($event)">
+                    <span class="checkbox-custom"></span>
+                  </div>
+                  <div class="extra-info">
+                    <span class="extra-title">GUÍAS DE CAMPO OFICIALES</span>
+                    <span class="extra-desc font-mono">+$120 USD // POR PERSONA</span>
+                  </div>
+                </label>
+
+                <!-- Hotel Upgrade -->
+                <label class="extra-item glass-panel" [class.checked]="upgradeHotel()">
+                  <div class="extra-checkbox-wrapper">
+                    <input 
+                      type="checkbox" 
+                      [ngModel]="upgradeHotel()"
+                      (ngModelChange)="upgradeHotel.set($event)">
+                    <span class="checkbox-custom"></span>
+                  </div>
+                  <div class="extra-info">
+                    <span class="extra-title">HOSPEDAJE DE ALTO FLUJO (5⭐)</span>
+                    <span class="extra-desc font-mono">+$200 USD // POR PERSONA</span>
+                  </div>
+                </label>
+
+              </div>
+            </div>
+
+            <!-- Cost Breakdown -->
+            <div class="cost-breakdown">
+              <h4 class="font-mono">// LOG_TARIFAS:</h4>
+              
+              <div class="breakdown-row font-mono">
+                <span>COSTO_BASE (x{{ numTravelers() }}):</span>
+                <span>${{ baseCost() }} USD</span>
+              </div>
+              
+              @if (addInsurance()) {
+                <div class="breakdown-row font-mono text-accent">
+                  <span>ADD.SEGURO:</span>
+                  <span>+${{ insuranceCost() }} USD</span>
+                </div>
+              }
+              
+              @if (addTours()) {
+                <div class="breakdown-row font-mono text-accent">
+                  <span>ADD.EXCURSIONES:</span>
+                  <span>+${{ toursCost() }} USD</span>
+                </div>
+              }
+              
+              @if (upgradeHotel()) {
+                <div class="breakdown-row font-mono text-accent">
+                  <span>UPG.HOSPEDAJE:</span>
+                  <span>+${{ hotelUpgradeCost() }} USD</span>
+                </div>
+              }
+              
+              <div class="breakdown-total">
+                <span class="font-mono">TARIFA_FINAL:</span>
+                <span class="total-val font-mono">${{ totalCost() }}</span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-full" (click)="openInquiryModal()">
+              Solicitar Cotización 🚀
+            </button>
+            
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Inquiry Modal -->
+<div class="modal-overlay" [class.active]="showModal()" (click)="closeInquiryModal()"></div>
+<div class="modal-container glass-panel" [class.active]="showModal()">
+  
+  @if (inquirySuccess()) {
+    <div class="modal-success-screen font-mono">
+      <div class="success-icon text-gradient">&gt;_</div>
+      <h2>ENLACE_ESTABLECIDO</h2>
+      <p>// TRANSMISIÓN DE DATOS ENVIADA CON ÉXITO. NUESTRO RECEPTOR PROCESARÁ LA INFORMACIÓN EN MENOS DE 24 HORAS HÁBILES.</p>
+      <div class="progress-bar-loader"></div>
+    </div>
+  } @else {
+    <div class="modal-header">
+      <h3 class="font-mono">ENVIAR_SOLICITUD</h3>
+      <button class="modal-close-btn" (click)="closeInquiryModal()">&times;</button>
+    </div>
+    
+    <form (submit)="submitInquiry($event)" class="modal-form">
+      <p class="modal-subtitle font-mono">// ESTIMADO CALCULO: ${{ totalCost() }} USD</p>
+      
+      <div class="form-group">
+        <label for="name">REGISTRO_NOMBRE *</label>
+        <input 
+          id="name"
+          type="text" 
+          required 
+          [ngModel]="inquiryName()" 
+          (ngModelChange)="inquiryName.set($event)"
+          name="inquiryName"
+          placeholder="Escriba su nombre completo"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="email">ENLACE_EMAIL *</label>
+        <input 
+          id="email"
+          type="email" 
+          required 
+          [ngModel]="inquiryEmail()" 
+          (ngModelChange)="inquiryEmail.set($event)"
+          name="inquiryEmail"
+          placeholder="email@servidor.com"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">TELEFONÍA</label>
+        <input 
+          id="phone"
+          type="tel" 
+          [ngModel]="inquiryPhone()" 
+          (ngModelChange)="inquiryPhone.set($event)"
+          name="inquiryPhone"
+          placeholder="+56 9 1234 5678"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="notes">COMENTARIOS / AJUSTES DEL VÓRTICE</label>
+        <textarea 
+          id="notes"
+          rows="3" 
+          [ngModel]="inquiryMessage()" 
+          (ngModelChange)="inquiryMessage.set($event)"
+          name="inquiryMessage"
+          class="form-control textarea-control"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary font-mono" (click)="closeInquiryModal()">ABORTAR</button>
+        <button type="submit" class="btn btn-primary font-mono" [disabled]="!inquiryName() || !inquiryEmail()">
+          ENVIAR_SOLICITUD
+        </button>
+      </div>
+    </form>
+  }
+  
+</div>
