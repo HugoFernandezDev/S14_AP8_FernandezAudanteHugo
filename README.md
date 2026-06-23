@@ -1,59 +1,52 @@
-# TravelApp
+# Nómada Viajes - Travel App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
+Aplicación web desarrollada en Angular que implementa un sistema de navegación web con routing, control de acceso mediante guards y un formulario de contacto interactivo.
 
-## Development server
+## Características
 
-To start a local development server, run:
+- **Navegación mediante Angular Routing**: Rutas limpias utilizando `RouterModule`, `routerLink` y `router-outlet` sin recarga de página.
+- **Acceso Protegido (Guards)**: Las páginas principales están protegidas mediante `authGuard` y requieren inicio de sesión.
+- **Formulario de Contacto**: Formulario interactivo con validación de campos.
+- **Diseño Moderno**: Interfaz altamente estética, responsiva y optimizada para la experiencia de usuario.
 
-```bash
-ng serve
-```
+## Credenciales de Acceso
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Para ingresar a la aplicación y ver todas las secciones protegidas (Inicio, Destinos, Paquetes, Contacto), utilice las siguientes credenciales en la pantalla de inicio de sesión:
 
-## Code scaffolding
+- **Usuario / Correo**: `admin@miapp.com`
+- **Contraseña**: `123456`
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Servidor de Desarrollo
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Para iniciar el servidor de desarrollo local, ejecute:
 
 ```bash
-ng generate --help
+npm start
 ```
 
-## Building
+Abra su navegador en `http://localhost:4200/`. La aplicación se recargará automáticamente al modificar los archivos de código fuente.
 
-To build the project run:
+## Compilación para Producción
+
+Para generar el build de producción del proyecto Angular, ejecute:
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+El build de producción compilará el código y lo guardará en la ruta `dist/travel-app/browser`.
 
-## Running unit tests
+## Despliegue en Render
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Esta aplicación está lista para desplegarse de manera muy sencilla utilizando Render.
 
-```bash
-ng test
-```
+### Pasos para el Despliegue:
+1. Asegúrese de que todos los cambios locales estén subidos a su repositorio de GitHub.
+2. Inicie sesión en [Render](https://render.com/).
+3. Cree un nuevo servicio haciendo clic en **New +** y seleccione **Blueprint**.
+4. Conecte su repositorio de GitHub.
+5. Render detectará de manera automática el archivo `render.yaml` y configurará el servicio estático:
+   - **Build Command**: `npm run build`
+   - **Publish Directory**: `dist/travel-app/browser`
+   - **Rewrite Rules**: Redirigirá todas las peticiones a `/index.html` para asegurar el correcto funcionamiento del Routing de Angular en producción.
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
