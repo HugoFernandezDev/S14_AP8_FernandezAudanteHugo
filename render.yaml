@@ -1,7 +1,6 @@
 services:
-  - type: web
+  - type: static
     name: travel-app
-    runtime: static
     buildCommand: npm run build
     publishPath: dist/travel-app/browser
     routes:
